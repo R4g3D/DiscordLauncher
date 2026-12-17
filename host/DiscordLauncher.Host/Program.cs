@@ -300,30 +300,19 @@ internal static class Program
             graphics.DrawImage(source, new Rectangle(0, 0, 144, 144));
         }
 
-        using var running = new Bitmap(normal);
-        using (var graphics = Graphics.FromImage(running))
-        using (var badgeBrush = new SolidBrush(Color.FromArgb(43, 172, 119)))
-        using (var ringBrush = new SolidBrush(Color.Black))
-        {
-            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            const float width = 144f;
-            const float height = 144f;
-            var centerX = width * 0.78f;
-            var centerY = height * 0.68f;
-            var greenDiameter = width * 0.20f;
-            var ringDiameter = greenDiameter * 1.5f;
-
-            var ringX = centerX - (ringDiameter / 2f);
-            var ringY = centerY - (ringDiameter / 2f);
-            var greenX = centerX - (greenDiameter / 2f);
-            var greenY = centerY - (greenDiameter / 2f);
-
-            graphics.FillEllipse(ringBrush, ringX, ringY, ringDiameter, ringDiameter);
-            graphics.FillEllipse(badgeBrush, greenX, greenY, greenDiameter, greenDiameter);
-        }
-
         _normalImageDataUrl = BitmapToDataUrl(normal);
-        _runningImageDataUrl = BitmapToDataUrl(running);
+
+        // Geometry from Stream Deck's :/images/action_running_indicator_overlay.svg.
+        // The centered 8px stroke leaves a 32px green disk and a 48px outer disk.
+        var runningSvg = $"""
+            <svg width="144" height="144" viewBox="0 0 144 144"
+                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <image width="144" height="144" xlink:href="{_normalImageDataUrl}"/>
+              <circle cx="115" cy="100" r="20" fill="#2bac77" stroke="#000" stroke-width="8"/>
+            </svg>
+            """;
+        _runningImageDataUrl = "data:image/svg+xml;base64," +
+            Convert.ToBase64String(Encoding.UTF8.GetBytes(runningSvg));
     }
 
     private static string BitmapToDataUrl(Bitmap bitmap)
