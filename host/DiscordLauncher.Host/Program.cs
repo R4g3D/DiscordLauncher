@@ -310,7 +310,7 @@ internal static class Program
             const float height = 144f;
             var centerX = width * 0.78f;
             var centerY = height * 0.68f;
-            var greenDiameter = width * 0.22f;
+            var greenDiameter = width * 0.20f;
             var ringDiameter = greenDiameter * 1.5f;
 
             var ringX = centerX - (ringDiameter / 2f);
